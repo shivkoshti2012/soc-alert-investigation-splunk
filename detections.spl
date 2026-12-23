@@ -1,0 +1,30 @@
+
+# SOC Alert Investigation - Training SPL Queries
+# Dataset: Synthetic Windows Security Events
+# Run each query separately in Splunk Search.
+
+# 1. Identify repeated failed login attempts
+source="windows_security_events_training.csv" host="training-lab" sourcetype="csv" EventID=4625
+| stats count as Failed_Attempts values(TargetUserName) as Targeted_Accounts values(Computer) as Hosts by IpAddress
+| where Failed_Attempts >= 5
+| sort - Failed_Attempts
+
+
+# 2. Count authentication outcomes for the suspicious account
+source="windows_security_events_training.csv" host="training-lab" sourcetype="csv" TargetUserName="svc_backup" (EventID=4624 OR EventID=4625 OR EventID=4740 OR EventID=4634)
+| stats count by EventID Status
+| sort EventID
+
+
+# 3. Build the investigation timeline
+source="windows_security_events_training.csv" host="training-lab" sourcetype="csv" TargetUserName="svc_backup" (EventID=4624 OR EventID=4625 OR EventID=4740 OR EventID=4634)
+| table _time EventID TargetUserName IpAddress Computer Status EventDescription
+| sort 0 _time
+
+
+# 4. Detect repeated failures followed by successful login
+source="windows_security_events_training.csv" host="training-lab" sourcetype="csv" (EventID=4625 OR EventID=4624)
+| stats count(eval(EventID=4625)) as Failed_Attempts count(eval(EventID=4624)) as Successful_Logins by TargetUserName IpAddress Computer
+| where Failed_Attempts >= 5 AND Successful_Logins >= 1
+| eval Alert="Possible Password Guessing Followed by Successful Login"
+| table TargetUserName IpAddress Computer Failed_Attempts Successful_Logins Alert

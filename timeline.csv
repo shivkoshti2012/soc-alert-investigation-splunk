@@ -1,0 +1,19 @@
+TimeCreated,EventID,TargetUserName,IpAddress,Computer,Status,EventDescription
+2026-12-10T09:00:00+00:00,4624,j.patel,10.10.5.21,WS-FIN-04,Success,Interactive logon
+2026-12-10T09:03:00+00:00,4624,a.shah,10.10.5.35,WS-HR-02,Success,Interactive logon
+2026-12-10T09:10:00+00:00,4625,svc_backup,198.51.100.77,DC-01,Failure,Bad password; account targeted
+2026-12-10T09:12:00+00:00,4625,svc_backup,198.51.100.77,DC-01,Failure,Bad password; account targeted
+2026-12-10T09:14:00+00:00,4625,svc_backup,198.51.100.77,DC-01,Failure,Bad password; account targeted
+2026-12-10T09:16:00+00:00,4625,svc_backup,198.51.100.77,DC-01,Failure,Bad password; account targeted
+2026-12-10T09:18:00+00:00,4625,svc_backup,198.51.100.77,DC-01,Failure,Bad password; account targeted
+2026-12-10T09:20:00+00:00,4625,svc_backup,198.51.100.77,DC-01,Failure,Bad password; account targeted
+2026-12-10T09:22:00+00:00,4625,svc_backup,198.51.100.77,DC-01,Failure,Bad password; account targeted
+2026-12-10T09:24:00+00:00,4625,svc_backup,198.51.100.77,DC-01,Failure,Bad password; account targeted
+2026-12-10T09:26:00+00:00,4625,svc_backup,198.51.100.77,DC-01,Failure,Bad password; account targeted
+2026-12-10T09:28:00+00:00,4625,svc_backup,198.51.100.77,DC-01,Failure,Bad password; account targeted
+2026-12-10T09:32:00+00:00,4624,svc_backup,198.51.100.77,DC-01,Success,Network logon succeeded after repeated failures
+2026-12-10T09:40:00+00:00,4625,m.rao,10.10.5.44,WS-OPS-01,Failure,Bad password
+2026-12-10T09:42:00+00:00,4625,m.rao,10.10.5.44,WS-OPS-01,Failure,Bad password
+2026-12-10T09:45:00+00:00,4624,m.rao,10.10.5.44,WS-OPS-01,Success,User successfully authenticated
+2026-12-10T09:55:00+00:00,4740,svc_backup,DC-01,DC-01,Lockout,Account locked out
+2026-12-10T10:05:00+00:00,4634,svc_backup,198.51.100.77,DC-01,Logoff,Logoff event
