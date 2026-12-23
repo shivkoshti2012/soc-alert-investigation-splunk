@@ -304,7 +304,7 @@ If similar activity were identified in a real organization, the SOC analyst shou
 
 ## 11. Screenshots and Evidence
 
-The `screenshots/` directory contains visual evidence captured during the practical Splunk investigation.
+The `screenshot/` directory contains visual evidence captured during the practical Splunk investigation.
 
 The screenshots document:
 
@@ -327,7 +327,7 @@ project-1-soc-alert-investigation/
 ├── data/
 │   └── windows_security_events_training.csv
 │
-├── screenshots/
+├── screenshot/
 │   ├── 01-authentication-event-timeline.png
 │   ├── 02-repeated-failed-login-detection.png
 │   ├── 02-event-count-summary.png
